@@ -1,0 +1,9 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --bg:#F6F5FB; --card:#FFFFFF; --text:#14111F; --muted:#64748B; --border:#E4E1F0; }
+.dark { --bg:#0B0B12; --card:#14141F; --text:#FFFFFF; --muted:#94A3B8; --border:#24243A; }
+body { @apply bg-bg text-ink font-sans antialiased; }
+.input { @apply w-full rounded-xl border border-line bg-card px-3 py-2.5 text-sm outline-none focus:ring-2 focus:ring-purple/60; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-xl bg-purple px-4 py-2.5 text-sm font-semibold text-white transition hover:brightness-110 disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm transition hover:bg-purple/10; }
+.card { @apply rounded-2xl border border-line bg-card p-5; }
+:focus-visible { outline: 2px solid #8B3DFF; outline-offset: 2px; }
