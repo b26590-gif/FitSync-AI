@@ -15,7 +15,7 @@ USER_COLLECTIONS = [
     "user_profiles", "user_preferences", "workout_plans", "workout_sessions", "exercise_logs",
     "progression_history", "meal_plans", "nutrition_logs", "cycle_logs", "symptom_logs",
     "hydration_logs", "sleep_logs", "recovery_logs", "habits", "habit_logs", "mood_logs",
-    "notifications", "achievements", "ai_conversations", "user_feedback", "recipe_favorites", "copilot_preferences", "calendar_events", "reminder_preferences", "reminder_dismissals",
+    "notifications", "achievements", "ai_conversations", "user_feedback", "recipe_favorites", "copilot_preferences", "calendar_events", "reminder_preferences", "reminder_dismissals", "health_records",
 ]
 
 def create_app(config=None):
@@ -24,7 +24,7 @@ def create_app(config=None):
         SECRET_KEY=os.getenv("SECRET_KEY", "dev-only-secret-change-me-please-32b"),
         JWT_SECRET_KEY=os.getenv("JWT_SECRET_KEY", "dev-only-jwt-secret-change-me-32b"),
         JWT_ACCESS_TOKEN_EXPIRES=timedelta(hours=12),
-        MONGO_URI=os.getenv("MONGO_URI", "mongodb+srv://nirnithareddynalivela_db_user:dVTerKFL7kZxNVbW@cluster0.0cezkil.mongodb.net/"),
+        MONGO_URI=os.getenv("MONGO_URI", "mongodb://localhost:27017"),
         MONGO_DB=os.getenv("MONGO_DB", "fitsync"),
         CORS_ORIGINS=os.getenv("CORS_ORIGINS", "http://localhost:5173").split(","),
         DEBUG_RETURN_TOKENS=os.getenv("DEBUG_RETURN_TOKENS") == "1",
@@ -60,6 +60,7 @@ def create_app(config=None):
     app.db.habits.create_index([("user_id",1),("kind",1)],unique=True,sparse=True)
     app.db.habit_logs.create_index([("user_id",1),("habit_id",1),("date",1)],unique=True,sparse=True)
     app.db.mood_logs.create_index([("user_id",1),("date",1)],unique=True,sparse=True)
+    app.db.health_records.create_index("user_id",unique=True)
     app.db.reminder_preferences.create_index("user_id",unique=True)
     app.db.reminder_dismissals.create_index([("user_id",1),("reminder_id",1),("date",1)],unique=True)
     app.db.notifications.create_index([("user_id",1),("kind",1),("time",1)])
@@ -102,6 +103,9 @@ def create_app(config=None):
     app.register_blueprint(lifestyle_bp,url_prefix="/api/lifestyle")
     app.register_blueprint(reminders_bp,url_prefix="/api/reminders")
 
+    from .health_record import bp as health_record_bp
+    app.register_blueprint(health_record_bp,url_prefix="/api/health-record")
+
     from .reports import bp as reports_bp
     app.register_blueprint(reports_bp,url_prefix="/api/reports")
     # Support bounded report queries without loading raw workout or journal contents.
@@ -110,7 +114,7 @@ def create_app(config=None):
 
     @app.after_request
     def prevent_private_caching(response):
-        if request.path.startswith(("/api/cycle", "/api/progress", "/api/auth", "/api/nutrition", "/api/wellness", "/api/copilot", "/api/calendar", "/api/lifestyle", "/api/reminders", "/api/reports")):
+        if request.path.startswith(("/api/cycle", "/api/progress", "/api/auth", "/api/nutrition", "/api/wellness", "/api/copilot", "/api/calendar", "/api/lifestyle", "/api/reminders", "/api/reports", "/api/health-record")):
             response.headers["Cache-Control"] = "no-store"
         return response
 

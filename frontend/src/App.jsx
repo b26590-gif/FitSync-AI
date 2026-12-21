@@ -20,6 +20,7 @@ const Habits = lazy(() => import("./pages/Habits"));
 const Journal = lazy(() => import("./pages/Journal"));
 const Reminders = lazy(() => import("./pages/Reminders"));
 const Achievements = lazy(() => import("./pages/Achievements"));
+const HealthRecord = lazy(() => import("./pages/HealthRecord"));
 const Reports = lazy(() => import("./pages/Reports"));
 
 function Protected({ children }) {
@@ -61,6 +62,7 @@ export default function App() {
         <Route path="journal" element={<Journal />} />
         <Route path="reminders" element={<Reminders />} />
         <Route path="achievements" element={<Achievements />} />
+        <Route path="health-record" element={<HealthRecord />} />
         <Route path="reports" element={<Reports />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />

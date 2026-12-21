@@ -59,7 +59,7 @@ def register():
         return err("An account with this email already exists.", 409)
     user = {"email": email, "password_hash": hash_pw(d["password"]), "name": str(d.get("name", ""))[:80],
             "age_group": age_group, "role": "user", "email_verified": False,
-            "consents": {"ai_sensitive_data": False, "menstrual_tracking": False, "wellness_tracking": False, "copilot_memory": False, "journal_tracking": False},
+            "consents": {"ai_sensitive_data": False, "menstrual_tracking": False, "wellness_tracking": False, "copilot_memory": False, "journal_tracking": False, "health_record_tracking": False},
             "created_at": now(), "updated_at": now()}
     user["_id"] = current_app.db.users.insert_one(user).inserted_id
     token = serializer().dumps(email, salt="verify-email")
@@ -127,7 +127,7 @@ def update_me():
     if "age_group" in upd and upd["age_group"] not in AGE_GROUPS - {"under_13"}:
         return err("Invalid age group.")
     if isinstance(d.get("consents"), dict):
-        for k in ("ai_sensitive_data", "menstrual_tracking", "wellness_tracking", "copilot_memory", "journal_tracking"):
+        for k in ("ai_sensitive_data", "menstrual_tracking", "wellness_tracking", "copilot_memory", "journal_tracking", "health_record_tracking"):
             if k in d["consents"]:
                 if not isinstance(d["consents"][k], bool):
                     return err("Consent must be a true or false choice.")

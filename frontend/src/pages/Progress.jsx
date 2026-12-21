@@ -42,6 +42,7 @@ export default function Progress() {
         {!records.length ? <p className="text-sm text-muted">No exercise logs in this date range.</p> : <div className="space-y-3">{records.map((x) => <article key={x.id} className="rounded-xl border border-line p-3"><div className="flex items-center justify-between gap-2"><p className="text-sm font-medium">{x.name}</p><span className="text-xs text-muted">{readable(x.date)}</span></div><div className="mt-2 flex flex-wrap gap-2">{x.sets.map((s, i) => <span key={i} className="rounded-lg bg-line/40 px-2 py-1 text-xs"><span className="text-muted">Set {i + 1}: </span>{s.reps} reps{s.weight != null ? ` · ${s.weight} kg` : ""}</span>)}</div>{x.difficulty && <p className="mt-2 text-xs text-muted">Recorded difficulty: {label(x.difficulty)}</p>}{(x.pain || x.discomfort) && <p className="mt-2 text-xs text-lav">Discomfort recorded. Consider resting and getting appropriate guidance before continuing.</p>}</article>)}</div>}
       </section>
     </>}
+    <div className="text-xs text-muted">Exercise resistance is separate from a body-weight record. <Link to="/health-record" className="text-purple">Manage optional private health record</Link></div>
     <section className="card space-y-2"><h2 className="font-semibold">Training at your own pace</h2><p className="text-sm text-muted">This history is for reflection, not for setting automatic resistance increases. A qualified trainer can help you decide when a change is right for you.</p></section>
   </div>;
 }

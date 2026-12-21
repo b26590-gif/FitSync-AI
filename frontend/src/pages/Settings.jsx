@@ -44,6 +44,10 @@ export default function Settings() {
         <div className="flex flex-wrap gap-2"><Link to="/journal" className="btn-ghost">Manage wellness journal</Link><Link to="/reminders" className="btn-ghost">Reminder preferences</Link></div>
         <Toggle k="wellness_tracking" label="Enable wellness journals" desc="Optional hydration, sleep and recovery records. Disable to stop tracking, or delete saved records within each journal." />
         <div className="flex flex-wrap gap-2"><Link to="/hydration" className="btn-ghost">Manage hydration journal</Link><Link to="/sleep" className="btn-ghost">Manage sleep & recovery</Link></div></section>
+      <section className="card space-y-3"><h2 className="font-semibold">Private health record</h2>
+        <p className="text-sm text-muted">Optional body-weight measurement from an existing health visit. Not used for exercise or nutrition recommendations.</p>
+        <Link to="/health-record" className="btn-ghost">Manage private health record</Link>
+      </section>
       <section className="card space-y-3"><h2 className="font-semibold">Your data</h2>
         <button className="btn-ghost" onClick={exportData}>Download my data (JSON)</button>
         {!confirm ? <button className="btn-ghost !border-red-500/60 text-red-400" onClick={() => setConfirm(true)}>Delete account…</button> : (
